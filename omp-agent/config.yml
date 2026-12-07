@@ -1,7 +1,8 @@
 modelRoles:
-  smol: ollama/qwen2.5-coder:14b
-  judge: opencode-zen/jev-1.13-free
-  default: opencode-go/beam-free
+  smol: github-copilot/claude-haiku-5.5
+  judge: github-copilot/gpt-5.4-mini
+  default: opencode-go/qwen3.7-plus:high
+  dictation: local/nemotron-streaming-en-0.6b
 symbolPreset: nerd
 composer:
   shape: band
@@ -56,5 +57,22 @@ bash:
 task:
   eager: preferred
   structured: true
+  agentModelOverrides:
+    poteto-agent: github-copilot/claude-sonnet-5.5:high
+    comment-sicko: github-copilot/claude-haiku-5.5
+    scout: github-copilot/claude-haiku-5.5
+    sonic: github-copilot/claude-haiku-5.5
+    reviewer: github-copilot/gpt-5.5:high
+    security-reviewer: github-copilot/gpt-5.5:high
 update:
   auto: true
+stt:
+  enabled: true
+  language: en
+  submitTrigger: never
+speech:
+  enabled: false
+  mode: yield
+  enhanced: true
+  voice: harper
+  speed: 1.15

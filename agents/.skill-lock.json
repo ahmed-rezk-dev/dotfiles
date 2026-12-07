@@ -469,6 +469,16 @@
       "skillFolderHash": "e27d538afafcd3dc55b7787e1476101b2f1f319e",
       "installedAt": "2026-10-29T17:33:48.100Z",
       "updatedAt": "2026-10-29T17:33:48.100Z"
+    },
+    "atomic-design-fundamentals": {
+      "source": "TheBushidoCollective/han",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/TheBushidoCollective/han.git",
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
+      "skillPath": "plugins/patterns/atomic-design/skills/atomic-design-fundamentals/SKILL.md",
+      "skillFolderHash": "c6bbfc718022af990128e25aa8b1fd2c8ba1cd6e",
+      "installedAt": "2026-11-18T20:01:28.363Z",
+      "updatedAt": "2026-11-18T20:01:28.363Z"
     }
   },
   "dismissed": {

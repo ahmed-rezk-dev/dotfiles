@@ -1,6 +1,6 @@
 ---
 name: address-pr-review-feedback
-description: "Use when asked to check or address feedback on your own GitHub PR: read inline review comments, apply fixes, push safely, and reply on each thread."
+description: "Use when asked to check or address feedback on your own GitHub PR, or to merge it afterwards: read inline review comments, apply fixes, push safely, reply on each thread, then update-branch and squash-merge."
 ---
 
 ## Procedure
@@ -24,6 +24,15 @@ description: "Use when asked to check or address feedback on your own GitHub PR:
 Short, casual, first person, one or two sentences. State what changed and any deviation, e.g.
 "Good call, made it required and dropped the cast. The only other caller now passes `false`."
 No bullet lists, no headings, no "Thank you for the review!" boilerplate.
+
+## Merging (when the user says "merge")
+
+1. `gh pr view N --json reviewDecision,mergeStateStatus,statusCheckRollup`. If review fixes changed the PR
+   (e.g. a reverted change), refresh the body first: `gh pr edit N --body-file`.
+2. mavos-frontend allows squash and merge commit only, and auto-merge is disabled. Use `--squash`.
+3. `mergeStateStatus: BEHIND` blocks the merge: `gh pr update-branch N` (approval stays, CI re-runs ~5 min).
+4. One background bash command: `gh pr checks N --watch --interval 20; gh pr merge N --squash`. Do not poll.
+5. `smoke-qa` / `smoke-staging` show "skipping" on PRs; that is normal. Afterwards the local branch needs `git pull`.
 
 ## Shared-workspace gotchas
 
