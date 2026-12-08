@@ -122,7 +122,7 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-source ~/antigen.zsh
+source ~/.antigen.zsh
 # Load the oh-my-zsh's library.
 antigen use oh-my-zsh
 
@@ -173,7 +173,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 # Prompt: Starship (catppuccin-powerline preset, mocha palette).
 # Previous prompt (p10k) kept commented below — restore to revert.
-eval "$(starship init zsh)"
+if command -v starship &>/dev/null; then
+  eval "$(starship init zsh)"
+fi
 # source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 # [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
@@ -185,7 +187,8 @@ export PATH="$PATH:$HOME/.rvm/bin"
 # Open in tmux popup if on tmux, otherwise use --height mode
 export FZF_DEFAULT_OPTS='--height 40% --tmux bottom,40% --layout reverse --border top'
 
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+export PATH="$HOME/.local/bin:$PATH"
 
 
 # Docker CLI completions. The old `~/.docker/completions` path is written by
@@ -204,7 +207,7 @@ fi
 autoload -Uz compinit
 compinit -u
 # bun completions
-[ -s "/Users/ahmed.rezk/.bun/_bun" ] && source "/Users/ahmed.rezk/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -212,18 +215,21 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/ahmed.rezk/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 export VALKEY_URL=redis://localhost:6379
 
 # pnpm
-export PNPM_HOME="/Users/ahmed.rezk/Library/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
-eval "$(tv init zsh)"
+command -v tv &>/dev/null && eval "$(tv init zsh)"
 
 # opencode
-export PATH=/Users/ahmed/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# Keep /root/.hermes traversable by the uid-1000 WebUI (gateway runs as root).
+export HERMES_HOME_MODE=0755

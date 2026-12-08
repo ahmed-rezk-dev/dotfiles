@@ -17,7 +17,6 @@
     ~/.config/aerospace/: aerospace
     ~/.config/ghostty/: ghostty
     ~/.config/lazygit/: lazygit
-    ~/.config/aichat/: aichat
     ~/.hammerspoon/: hammerspoon
     ~/.config/starship.toml: starship/starship.toml
     ~/.config/workmux: workmux

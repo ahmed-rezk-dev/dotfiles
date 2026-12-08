@@ -1,6 +1,6 @@
 {
   "private": true,
   "dependencies": {
-    "@opencode-ai/plugin": "1.4.3"
+    "@opencode-ai/plugin": "1.17.11"
   }
 }
