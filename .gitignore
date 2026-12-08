@@ -23,3 +23,6 @@ omp-agent/config.yml.lock
 
 # OpenCode machine-local service credentials (never commit)
 /opencode/service.json
+
+# Credential cache (never commit)
+/mcphub/github-copilot/apps.json

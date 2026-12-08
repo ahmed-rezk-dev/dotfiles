@@ -8,7 +8,7 @@
 
 # Figma MCP Server Access Token
 # Get your token from: https://www.figma.com/developers/api#access-tokens
-export FIGMA_API_KEY="REDACTED_BY_SECURITY_SCRUB"
+export FIGMA_API_KEY="figd_your_token_here"
 
 # ──────────────────────────────────────────────
 # Local Service URLs
